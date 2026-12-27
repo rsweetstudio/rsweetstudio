@@ -721,8 +721,8 @@ $('#faqList').innerHTML=faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>$
 $('#faqList').addEventListener('click',e=>{const a=e.target.closest('a[href="#work"]');if(a)setTab('Weddings & Events')});
 
 {
-const st=$('#sticky'),hero=$('#home'),form=$('#inqForm');let tick=0;
-const upd=()=>{tick=0;const H=innerHeight,hr=hero.getBoundingClientRect(),fr=form.getBoundingClientRect();const atTop=hr.bottom>H*.35, onForm=fr.top<H*.75&&fr.bottom>H*.25;st.classList.toggle('show',!atTop&&!onForm)};
+const st=$('#sticky'),hero=$('#home'),form=$('#inqForm'),foot=document.querySelector('footer');let tick=0;
+const upd=()=>{tick=0;const H=innerHeight,hr=hero.getBoundingClientRect(),fr=form.getBoundingClientRect();const atTop=hr.bottom>H*.35, onForm=fr.top<H*.75&&fr.bottom>H*.25, atEnd=foot.getBoundingClientRect().top<H*.9;st.classList.toggle('show',!atTop&&!onForm&&!atEnd)};
 addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();  // hidden only near the very top and while the inquiry form fills the screen
 }
 
@@ -733,7 +733,7 @@ $('#thanks').addEventListener('click',e=>{if(e.target.id==='thanks')close()});
 const MSG={inquiry:'We’ve received your inquiry and will be in touch soon.',
 tasting:'We’ve received your tasting box request and will reach out directly to confirm your box and pickup details.',
 waitlist:'You’re on the list! We’ll email you as soon as the next tasting box drops.',
-join:'You’re on the list. We’ll be in touch with our next tasting box release and seasonal offerings.'};
+join:'You’re on the list. Watch your inbox for private previews and limited releases.'};
 const showThanks=k=>{$('#thanksText').textContent=MSG[k];$('#thanks').hidden=false;$('#thanksClose').focus()};
 
 const post=async body=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
