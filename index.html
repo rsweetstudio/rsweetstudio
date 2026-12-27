@@ -721,9 +721,9 @@ $('#faqList').innerHTML=faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>$
 $('#faqList').addEventListener('click',e=>{const a=e.target.closest('a[href="#work"]');if(a)setTab('Weddings & Events')});
 
 {
-const st=$('#sticky'),seen=new Set();
-const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));st.classList.toggle('show',seen.size===0)},{threshold:0});
-['#home','#order','#tasting','#join','footer'].forEach(s=>io.observe($(s)));
+const st=$('#sticky'),hero=$('#home'),form=$('#inqForm');let tick=0;
+const upd=()=>{tick=0;const H=innerHeight,hr=hero.getBoundingClientRect(),fr=form.getBoundingClientRect();const atTop=hr.bottom>H*.35, onForm=fr.top<H*.75&&fr.bottom>H*.25;st.classList.toggle('show',!atTop&&!onForm)};
+addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();  // hidden only near the very top and while the inquiry form fills the screen
 }
 
 {
